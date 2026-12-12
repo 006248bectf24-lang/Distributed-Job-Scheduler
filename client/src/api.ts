@@ -72,13 +72,11 @@ export interface Metrics {
   alerts: Array<{ severity: string; message: string }>;
 }
 
-const apiBase = (import.meta.env.VITE_API_URL || 'http://localhost:4000').replace(/\/+$/, '');
+const apiBase = (
+  import.meta.env.VITE_API_URL ?? (import.meta.env.PROD ? '' : 'http://localhost:4000')
+).replace(/\/+$/, '');
 
-export async function request<T>(
-  path: string,
-  token?: string,
-  init: RequestInit = {},
-): Promise<T> {
+export async function request<T>(path: string, token?: string, init: RequestInit = {}): Promise<T> {
   const headers = new Headers(init.headers);
   if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
   if (token) headers.set('Authorization', `Bearer ${token}`);

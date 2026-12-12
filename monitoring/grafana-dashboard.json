@@ -1,0 +1,59 @@
+﻿{
+  "title": "Distributed Job Scheduler - Observability",
+  "schemaVersion": 38,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Scheduler Leader Status",
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 0 },
+      "targets": [{ "expr": "scheduler_is_leader", "refId": "A" }]
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Jobs Scheduled",
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 0 },
+      "targets": [{ "expr": "sum(jobs_scheduled_total)", "refId": "A" }]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Jobs Completed",
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 0 },
+      "targets": [{ "expr": "sum(jobs_completed_total)", "refId": "A" }]
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Jobs Failed & DLQ Size",
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 0 },
+      "targets": [
+        { "expr": "sum(jobs_failed_total)", "legendFormat": "Failed", "refId": "A" },
+        { "expr": "dlq_size", "legendFormat": "DLQ", "refId": "B" }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "Queue & Delayed Retry Depth",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 4 },
+      "targets": [
+        { "expr": "queue_depth", "legendFormat": "Queue Depth", "refId": "A" },
+        { "expr": "delayed_queue_depth", "legendFormat": "Delayed Retries", "refId": "B" }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "Job Execution Rate (Completed vs Failed)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 4 },
+      "targets": [
+        { "expr": "rate(jobs_completed_total[1m])", "legendFormat": "Completed/s", "refId": "A" },
+        { "expr": "rate(jobs_failed_total[1m])", "legendFormat": "Failed/s", "refId": "B" }
+      ]
+    }
+  ]
+}

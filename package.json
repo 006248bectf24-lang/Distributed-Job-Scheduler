@@ -1,0 +1,38 @@
+{
+  "name": "distributed-job-scheduler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Distributed Job Scheduler with Multi-Tenant Fair Queuing, Leader Election, and Real-Time Observability Dashboard",
+  "workspaces": [
+    "shared",
+    "server",
+    "worker",
+    "client"
+  ],
+  "scripts": {
+    "dev:server": "npm run build --workspace=shared && npm run dev --workspace=server",
+    "dev:worker": "npm run build --workspace=shared && npm run build --workspace=server && npm run dev --workspace=worker",
+    "dev:scheduler": "npm run build --workspace=shared && npm run dev:scheduler --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=shared && npm run build --workspace=server && npm run build --workspace=worker && npm run build --workspace=client",
+    "lint": "eslint .",
+    "format": "prettier --write \"**/*.{ts,tsx,js,json,md,yml,yaml}\"",
+    "test": "npm run build --workspace=shared && npm test --workspace=server && npm test --workspace=worker",
+    "test:load": "npm run test:load --workspace=server"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "eslint": "^9.15.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.16.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.21.5": true,
+    "esbuild@0.25.12": true
+  }
+}

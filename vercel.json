@@ -7,8 +7,7 @@
     },
     "server": {
       "root": "server",
-      "framework": "express",
-      "buildCommand": "npm --prefix .. run build --workspace=shared && npm run build"
+      "framework": "express"
     }
   },
   "rewrites": [
